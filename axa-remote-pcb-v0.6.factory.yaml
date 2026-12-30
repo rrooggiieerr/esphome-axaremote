@@ -75,3 +75,10 @@ update:
     name: None
     id: update_http_request
     source: https://rrooggiieerr.github.io/esphome-axaremote/firmware/axa-remote-pcb-v0.6.manifest.json
+
+# TEMPORARY, remove for the final release: PCBs shipped with a pre-release check a manifest that doesn't exist until
+# the first final release with v0.6 firmware. The failed check would make the status LED blink, so clear its error.
+interval:
+  - interval: 5s
+    then:
+      - lambda: "id(update_http_request).status_clear_error();"
