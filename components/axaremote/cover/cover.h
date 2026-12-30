@@ -4,6 +4,9 @@
 #include "esphome/core/preferences.h"
 #include "esphome/components/cover/cover.h"
 #include "esphome/components/uart/uart.h"
+#ifdef USE_TEXT_SENSOR
+#include "esphome/components/text_sensor/text_sensor.h"
+#endif
 
 namespace esphome {
 namespace axaremote {
@@ -60,8 +63,19 @@ class AXARemoteCover : public Component, public cover::Cover, public uart::UARTD
   bool set_close_duration(uint32_t close_duration);
   void set_auto_calibrate(bool auto_calibrate) { this->auto_calibrate_ = auto_calibrate; }
   void loop();
+  // The device and firmware the AXA Remote reported at boot; empty when it didn't respond.
+  const std::string &get_device() const { return this->device; }
+  const std::string &get_firmware() const { return this->version; }
+#ifdef USE_TEXT_SENSOR
+  void set_device_text_sensor(text_sensor::TextSensor *sensor) { this->device_text_sensor_ = sensor; }
+  void set_firmware_text_sensor(text_sensor::TextSensor *sensor) { this->firmware_text_sensor_ = sensor; }
+#endif
 
  protected:
+#ifdef USE_TEXT_SENSOR
+  text_sensor::TextSensor *device_text_sensor_{nullptr};
+  text_sensor::TextSensor *firmware_text_sensor_{nullptr};
+#endif
   std::string device;
   std::string version;
 

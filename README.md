@@ -218,6 +218,39 @@ cover:
   Defaults to 0s (continuous polling). __auto_calibrate__ will not be accurate with a reduced
   polling interval.
 
+### Device and firmware text sensors
+
+The device and firmware the AXA Remote reports can be shown as diagnostic text sensors. They are
+read once at boot.
+
+```yaml
+cover:
+  - platform: axaremote
+    id: cover_axa
+    name: "AXA Remote"
+
+text_sensor:
+  - platform: axaremote
+    axaremote_id: cover_axa
+    device:
+      name: "Device"
+    firmware:
+      name: "Firmware"
+```
+
+- __axaremote_id__ (Optional): The ID of the AXA Remote cover.
+- __device__ (Optional): A text sensor with the device the AXA Remote reports. All options from
+  [Text Sensor](https://esphome.io/components/text_sensor/) are available.
+- __firmware__ (Optional): A text sensor with the firmware version the AXA Remote reports. All
+  options from [Text Sensor](https://esphome.io/components/text_sensor/) are available.
+
+With __detect__ enabled on the cover and no AXA Remote connected, both text sensors are hidden as
+well.
+
+Without these text sensors, the device and firmware are also available in lambdas, for example
+`return id(cover_axa).get_device();` and `return id(cover_axa).get_firmware();`. Both are empty
+when the AXA Remote didn't respond at boot.
+
 ### Model specific configuration for the AXA Remote 2.0S
 
 To reduce the interference of this ESPHome External Component with the synchronisation messages of
