@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Shell script to deploy a bunch of PCBs with the latest firmware.
+# Shell script to deploy a bunch of PCBs with the latest firmware for PCB v0.6 and newer.
 #
 
 if [ "$1" != "" ]; then
@@ -11,7 +11,7 @@ fi
 
 # Download latest firmware to temp file
 TMPFILE=`mktemp`
-curl -o "$TMPFILE" https://rrooggiieerr.github.io/esphome-axaremote/firmware/axa-remote-pcb-esp32.factory.bin
+curl -o "$TMPFILE" https://rrooggiieerr.github.io/esphome-axaremote/firmware/axa-remote-pcb-v0.6-esp32.factory.bin
 
 # Create and activate Python virtual environment
 mkdir -p ~/.venv/esphome

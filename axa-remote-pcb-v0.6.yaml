@@ -1,0 +1,6 @@
+# AXA Remote PCB v0.6 and newer.
+# For now the same as axa-remote-pcb.yaml, under its own name so v0.6 PCBs can get their own firmware updates later.
+packages:
+  core: !include axa-remote-pcb.yaml
+  # Added in a later release:
+  # bluetooth_proxy: !include axa-remote-pcb-bluetooth-proxy.yaml
