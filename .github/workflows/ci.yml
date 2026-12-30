@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - '*.yaml'
+      - 'components/**'
       - '.github/workflows/ci.yml'
   schedule:
     - cron: '0 0 * * *'
@@ -23,6 +24,7 @@ jobs:
         #### Modify below here to match your project ####
         file:
           - axa-remote-pcb
+          - axa-remote-pcb-v0.6
         #### Modify above here to match your project ####
 
         esphome-version:
@@ -32,6 +34,12 @@ jobs:
     steps:
       - name: Checkout source code
         uses: actions/checkout@v7
+      # Build with the component from this checkout, so a pull request is tested with its own component code
+      # and a configuration can already refer to a component release that doesn't exist yet.
+      - name: Use the local component
+        run: |
+          sed -i 's|^  - source: github://rrooggiieerr/esphome-axaremote@.*$|  - source:\n      type: local\n      path: components|' axa-remote-pcb.yaml
+          sed -n '/^external_components:/,/^$/p' axa-remote-pcb.yaml
       - name: ESPHome ${{ matrix.esphome-version }}
         uses: esphome/build-action@v7
         with:
