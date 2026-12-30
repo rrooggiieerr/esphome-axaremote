@@ -31,6 +31,10 @@ void AXARemoteCover::setup() {
   if (!this->device.empty())
     ESP_LOGCONFIG(TAG, "  Device: %s", this->device.c_str());
   this->send_cmd_(AXACommand::VERSION, this->version, 2);
+  // The AXA Remote reports e.g. "Firmware V1.20 2012"; keep only the version.
+  static const std::string FIRMWARE_PREFIX = "Firmware ";
+  if (this->version.compare(0, FIRMWARE_PREFIX.size(), FIRMWARE_PREFIX) == 0)
+    this->version.erase(0, FIRMWARE_PREFIX.size());
   if (!this->version.empty())
     ESP_LOGCONFIG(TAG, "  Firmware: %s", this->version.c_str());
 
@@ -39,9 +43,22 @@ void AXARemoteCover::setup() {
     if (this->detect_) {
       this->connected_ = false;
       this->set_internal(true);
+#ifdef USE_TEXT_SENSOR
+      if (this->device_text_sensor_ != nullptr)
+        this->device_text_sensor_->set_internal(true);
+      if (this->firmware_text_sensor_ != nullptr)
+        this->firmware_text_sensor_->set_internal(true);
+#endif
       return;
     }
   }
+
+#ifdef USE_TEXT_SENSOR
+  if (this->device_text_sensor_ != nullptr)
+    this->device_text_sensor_->publish_state(this->device);
+  if (this->firmware_text_sensor_ != nullptr)
+    this->firmware_text_sensor_->publish_state(this->version);
+#endif
 
   this->connected_ = true;
 
@@ -129,6 +146,10 @@ void AXARemoteCover::dump_config() {
   LOG_COVER("", "AXA Remote cover", this);
   ESP_LOGCONFIG(TAG, "  Device: %s", this->device.c_str());
   ESP_LOGCONFIG(TAG, "  Firmware: %s", this->version.c_str());
+#ifdef USE_TEXT_SENSOR
+  LOG_TEXT_SENSOR("  ", "Device", this->device_text_sensor_);
+  LOG_TEXT_SENSOR("  ", "Firmware", this->firmware_text_sensor_);
+#endif
   ESP_LOGCONFIG(TAG, "  Full Close Duration: %.1fs", this->full_close_duration_ / 1e3f);
   ESP_LOGCONFIG(TAG, "  Unlock Duration: %.1fs", this->unlock_duration_ / 1e3f);
   ESP_LOGCONFIG(TAG, "  Open Duration: %.1fs", this->open_duration_ / 1e3f);

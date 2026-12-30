@@ -27,9 +27,13 @@ esphome:
       relation: via
 
 external_components:
-  - source: github://rrooggiieerr/esphome-axaremote@0.1.6
+  - source: github://rrooggiieerr/esphome-axaremote@0.1.7
     components: [axaremote]
     refresh: never
+  # - source:
+  #     type: local
+  #     path: components
+  #   components: [axaremote]
 
 esp32:
   board: esp32dev
@@ -159,3 +163,24 @@ cover:
     detect: True
     # close_duration: 50s
     auto_calibrate: True
+
+text_sensor:
+  # Device and firmware of the AXA Remote, as it reports them.
+  - platform: axaremote
+    axaremote_id: cover_axa1
+    device:
+      name: "Device"
+      disabled_by_default: true
+    firmware:
+      name: "Firmware"
+      disabled_by_default: true
+  - platform: axaremote
+    axaremote_id: cover_axa2
+    device:
+      name: "Device"
+      disabled_by_default: true
+      device_id: axa_2
+    firmware:
+      name: "Firmware"
+      disabled_by_default: true
+      device_id: axa_2
