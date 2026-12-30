@@ -24,6 +24,29 @@ improv_ble:
 # Handy if your device has a usb port for the user to add credentials when they first get it.
 improv_serial:
 
+wifi:
+  on_connect:
+    # Bluetooth is only needed for Improv via BLE. Turn it off once Wi-Fi works, after a short delay so a running
+    # Improv session can still send its result to the phone.
+    - delay: 30s
+    - if:
+        condition:
+          wifi.connected:
+        then:
+          - ble.disable:
+
+# Limits how long a new device accepts Wi-Fi credentials. The window opens at boot and closes once the device has
+# connected to Wi-Fi. If nobody sets it up in time, Improv via BLE and the Wi-Fi access point stop accepting
+# credentials until the device is power-cycled.
+provisioning:
+  id: provisioning_component
+  timeout: 15min
+  on_timeout:
+    then:
+      - logger.log:
+          level: WARN
+          format: "Provisioning window closed; power-cycle the device to set up Wi-Fi"
+
 # Used to pull OTA updates
 http_request:
 
