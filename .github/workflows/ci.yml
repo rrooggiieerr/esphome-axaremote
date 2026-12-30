@@ -9,8 +9,9 @@ on:
   schedule:
     - cron: '0 0 * * *'
 
+# Cancel the run of an earlier push to the same pull request
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 
 jobs:
@@ -19,18 +20,20 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      max-parallel: 3
       matrix:
         #### Modify below here to match your project ####
         file:
-          - axa-remote-pcb
-          - axa-remote-pcb-v0.6
+          - axa-remote-pcb.yaml
+          - axa-remote-pcb.factory.yaml
+          - axa-remote-pcb-v0.6.yaml
+          - axa-remote-pcb-v0.6.factory.yaml
         #### Modify above here to match your project ####
 
-        esphome-version:
-          - stable
-          - beta
-          - dev
+        # Beta only in the nightly run; outside beta periods it is usually the same release as stable
+        esphome-version: >-
+          ${{ github.event_name == 'pull_request'
+          && fromJSON('["stable", "dev"]')
+          || fromJSON('["stable", "beta", "dev"]') }}
     steps:
       - name: Checkout source code
         uses: actions/checkout@v7
@@ -43,10 +46,5 @@ jobs:
       - name: ESPHome ${{ matrix.esphome-version }}
         uses: esphome/build-action@v7
         with:
-          yaml-file: ${{ matrix.file }}.yaml
-          version: ${{ matrix.esphome-version }}
-      - name: ESPHome ${{ matrix.esphome-version }} Factory
-        uses: esphome/build-action@v7
-        with:
-          yaml-file: ${{ matrix.file }}.factory.yaml
+          yaml-file: ${{ matrix.file }}
           version: ${{ matrix.esphome-version }}
