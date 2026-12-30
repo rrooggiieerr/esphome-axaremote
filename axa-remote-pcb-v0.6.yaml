@@ -1,6 +1,35 @@
 # AXA Remote PCB v0.6 and newer.
-# For now the same as axa-remote-pcb.yaml, under its own name so v0.6 PCBs can get their own firmware updates later.
+# The core configuration with a Bluetooth Proxy.
 packages:
   core: !include axa-remote-pcb.yaml
-  # Added in a later release:
-  # bluetooth_proxy: !include axa-remote-pcb-bluetooth-proxy.yaml
+
+esphome:
+  # The ble switch platform requires ESPHome 2026.12
+  min_version: 2026.12.0
+
+esp32_ble_tracker:
+  scan_parameters:
+    active: true
+
+bluetooth_proxy:
+  active: true
+
+switch:
+  # Enables or disables Bluetooth, and with it the Bluetooth Proxy. On by default, so a new device can be set up with
+  # Improv via BLE; the factory firmware turns it off after setup. The state is restored after a reboot.
+  - platform: ble
+    type: enabled
+    id: bluetooth_switch
+    name: "Bluetooth Proxy"
+    restore_mode: RESTORE_DEFAULT_ON
+
+api:
+  # Home Assistant shows this as a setup checklist on the device page. Up to Home Assistant 2026.12 it finds the
+  # Bluetooth switch by the page title, which must be "Bluetooth"; later versions use the switch's role.
+  wizard:
+    pages:
+      - title: Bluetooth
+        description: Choose whether this device offers a Bluetooth Proxy. You can change this later in the device's settings.
+        entities:
+          - id: bluetooth_switch
+            description: Proxies nearby Bluetooth devices to Home Assistant.
