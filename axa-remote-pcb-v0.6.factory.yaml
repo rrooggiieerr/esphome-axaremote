@@ -24,6 +24,33 @@ improv_ble:
 # Handy if your device has a usb port for the user to add credentials when they first get it.
 improv_serial:
 
+# Bluetooth starts on, so a new device can be set up with Improv via BLE. After the first Wi-Fi connection it is
+# turned off once, so Home Assistant asks whether this device should be a Bluetooth Proxy. Later changes of the
+# switch are kept.
+globals:
+  - id: bluetooth_setup_done
+    type: bool
+    restore_value: true
+    initial_value: "false"
+
+wifi:
+  on_connect:
+    - if:
+        condition:
+          lambda: "return !id(bluetooth_setup_done);"
+        then:
+          # Give a running Improv session time to send its result to the phone
+          - delay: 30s
+          - if:
+              condition:
+                wifi.connected:
+              then:
+                - globals.set:
+                    id: bluetooth_setup_done
+                    value: "true"
+                - switch.turn_off: bluetooth_switch
+                - lambda: "global_preferences->sync();"
+
 # Limits how long a new device accepts Wi-Fi credentials. The window opens at boot and closes once the device has
 # connected to Wi-Fi. If nobody sets it up in time, Improv via BLE and the Wi-Fi access point stop accepting
 # credentials until the device is power-cycled.
