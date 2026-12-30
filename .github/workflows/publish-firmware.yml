@@ -13,8 +13,12 @@ jobs:
     uses: esphome/workflows/.github/workflows/build.yml@2026.12.3
     with:
       #### Modify below here to match your project ####
+      # Name the firmware after the YAML file, so several configurations for the same chip can be built.
+      # axa-remote-pcb.factory.yaml keeps its axa-remote-pcb manifest, which existing devices update from.
+      name-from-file: true
       files: |
         axa-remote-pcb.factory.yaml
+        axa-remote-pcb-v0.6.factory.yaml
       esphome-version: latest
       # combined-name: project-template
       #### Modify above here to match your project ####
