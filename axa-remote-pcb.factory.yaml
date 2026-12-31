@@ -59,3 +59,15 @@ update:
     name: None
     id: update_http_request
     source: https://rrooggiieerr.github.io/esphome-axaremote/firmware/axa-remote-pcb.manifest.json
+
+api:
+  actions:
+    # Installs the firmware from the given URL of an .ota.bin file, for example a test build for a user or the
+    # firmware for another PCB revision. The download is checked against the .md5 file next to it.
+    - action: install_firmware
+      variables:
+        url: string
+      then:
+        - ota.http_request.flash:
+            url: !lambda "return std::string(url.c_str(), url.size());"
+            md5_url: !lambda 'return std::string(url.c_str(), url.size()) + ".md5";'
