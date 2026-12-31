@@ -21,3 +21,6 @@ ToDo photo of Boot button.
 If you don't have Bluetooth configured you can connect to the built in fallback hotspot named
 _axa-remote-000000_ and configure the Wi-Fi using the supplied web interface on
 [http://192.168.4.1/](http://192.168.4.1/).
+
+A new PCB accepts Wi-Fi credentials for 15 minutes after it is powered on, both via _Improv via BLE_
+and via the fallback hotspot. After that, power-cycle the PCB to try again.
