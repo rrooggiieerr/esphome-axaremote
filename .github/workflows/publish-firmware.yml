@@ -34,3 +34,15 @@ jobs:
       - build-firmware
     with:
       version: ${{ github.event.release.tag_name }}
+
+  publish-pages:
+    name: Publish Pages
+    # Pre-releases are not published, so devices only get final releases as updates
+    if: ${{ !github.event.release.prerelease }}
+    needs:
+      - upload-to-release
+    uses: ./.github/workflows/publish-pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
