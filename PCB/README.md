@@ -36,6 +36,10 @@ This PCB or the ESPHome External Component is in no way affiliated with the AXA 
 - Easy connection to your local Wi-Fi network.  
   Implements a captive portal and the open [Improv Wi-Fi](https://www.improv-wifi.com/) standard
   via BLE to easily setup your local Wi-Fi network credentials.
+- Bluetooth Proxy (PCB v0.6 and newer)  
+  The firmware for PCB v0.6 and newer can act as a
+  [Bluetooth Proxy](https://esphome.io/components/bluetooth_proxy/) for Home Assistant. It can be
+  turned on and off with the _Bluetooth Proxy_ switch.
 
 ## What's included
 
@@ -68,6 +72,14 @@ ESPHome configuration flow to add the PCB to your Home Assistant.
 
 <img src="PCB discovered by ESPHome.png" width="50%"/>
 
+On PCB v0.6 and newer Home Assistant then shows a setup banner on the device page, asking whether
+the PCB should act as a Bluetooth Proxy. Bluetooth is on while you set up Wi-Fi, so Improv via BLE
+can be used, and is turned off once the PCB has connected to your Wi-Fi network. You can turn the
+Bluetooth Proxy on or off at any time with the _Bluetooth Proxy_ switch in the device's settings.
+
+On PCB v0.5 and older Bluetooth is only used to set up Wi-Fi, and is turned off once the PCB has
+connected to your Wi-Fi network.
+
 ### Other Home Automation systems
 
 ToDo figure put how to configure in other home automation systems. MQTT?
@@ -78,7 +90,7 @@ The _ESPHome Device Builder_ software will automatically discover the firmware o
 suggest to take control over the device. After taking control over the device you are able to
 modify and run your own ESPHome firmware on the PCB.
 
-_ESPHome example configuration after taking controll_
+_ESPHome example configuration after taking controll of a PCB v0.5 or older_
 
 ```yaml
 substitutions:
@@ -97,6 +109,14 @@ api:
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
+```
+
+For a PCB v0.6 or newer the package is `axa-remote-pcb-v0.6.yaml` instead, which adds the
+Bluetooth Proxy:
+
+```yaml
+packages:
+  rrooggiieerr.axaremote: github://rrooggiieerr/esphome-axaremote/axa-remote-pcb-v0.6.yaml@main
 ```
 
 After updating the firmware with your own version automatic firmware updates will no longer work!
@@ -118,23 +138,6 @@ cover:
   - id: !extend cover_axa2
     auto_calibrate: False
     close_duration: 35s
-```
-
-### Adding BLE Tracker and Bluetooth Proxy
-
-The ESP32 used on the PCB has Bluetooth capabilities and can thus be used as a BLE Tracker or
-Bluetooth Proxy.
-
-To enable the BLE Tracker component add the following line to the ESPHome configuration file.
-
-```yaml
-esp32_ble_tracker:
-```
-
-To enable the Bluetooth Proxy component add the following line to the ESPHome configuration file.
-
-```yaml
-bluetooth_proxy:
 ```
 
 ### [GPIO](GPIO.md)
