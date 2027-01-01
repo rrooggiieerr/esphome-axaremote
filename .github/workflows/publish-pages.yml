@@ -1,17 +1,9 @@
 name: Publish Pages
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'static/**'
-      - '.github/workflows/publish-pages.yml'
-  workflow_run:
-    workflows:
-      - Publish Firmware
-    types:
-      - completed
+  # Called by Publish Firmware after a final release, so the page and firmware files are published together and
+  # pre-releases are left out.
+  workflow_call:
   pull_request:
     paths:
       - 'static/**'
