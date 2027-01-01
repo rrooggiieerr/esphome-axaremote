@@ -11,7 +11,22 @@ fi
 
 # Download latest firmware to temp file
 TMPFILE=`mktemp`
-curl -o "$TMPFILE" https://rrooggiieerr.github.io/esphome-axaremote/firmware/axa-remote-pcb-v0.6-esp32.factory.bin
+FIRMWARE_URL=https://rrooggiieerr.github.io/esphome-axaremote/firmware/axa-remote-pcb-v0.6-esp32.factory.bin
+# --fail stops on an HTTP error, so an error page is never flashed
+if ! curl -L --fail -o "$TMPFILE" "$FIRMWARE_URL"; then
+	echo "Failed to download $FIRMWARE_URL, has the release been built yet?"
+	rm "$TMPFILE"
+	exit 1
+fi
+
+# Check the download against the MD5 checksum the release publishes next to it
+EXPECTED_MD5=`curl -L --fail -s "$FIRMWARE_URL.md5"`
+ACTUAL_MD5=`md5 -q "$TMPFILE" 2>/dev/null || md5sum "$TMPFILE" | cut -d ' ' -f 1`
+if [ -z "$EXPECTED_MD5" ] || [ "$EXPECTED_MD5" != "$ACTUAL_MD5" ]; then
+	echo "Checksum of $FIRMWARE_URL doesn't match"
+	rm "$TMPFILE"
+	exit 1
+fi
 
 # Create and activate Python virtual environment
 mkdir -p ~/.venv/esphome
