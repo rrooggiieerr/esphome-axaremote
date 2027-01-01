@@ -65,6 +65,9 @@ provisioning:
 
 # Used to pull OTA updates
 http_request:
+  # GitHub redirects release downloads to a URL that doesn't fit the default 512 byte buffers
+  buffer_size_rx: 2048
+  buffer_size_tx: 2048
 
 ota:
   - platform: http_request
