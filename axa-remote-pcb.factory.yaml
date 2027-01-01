@@ -56,6 +56,67 @@ http_request:
 ota:
   - platform: http_request
     id: ota_http_request
+  # Anyone on the network can otherwise replace the firmware, so network OTA uploads are only accepted after the boot
+  # button has been held. Updates via Home Assistant and the install_firmware action are not affected.
+  - id: !extend ota_esphome
+    on_begin:
+      - if:
+          condition:
+            lambda: "return !id(ota_unlocked);"
+          then:
+            - logger.log:
+                level: WARN
+                format: "Network OTA refused; hold the boot button for 5 seconds to unlock it"
+            # Rebooting aborts the upload; the new firmware is only activated once an upload has finished
+            - lambda: "App.reboot();"
+          else:
+            # The upload has started, stop signalling the unlocked window
+            - script.stop: ota_unlocked_blink
+            - light.turn_off: _status_led
+
+binary_sensor:
+  - id: !extend boot_button
+    on_multi_click:
+      # Hold the boot button for 5 seconds until the status LED blinks to allow network OTA uploads for 10 minutes
+      - timing:
+          - ON for at least 5s
+        then:
+          - script.execute: ota_unlock
+
+script:
+  # Allows network OTA uploads for 10 minutes; unlocking again restarts the 10 minutes
+  - id: ota_unlock
+    mode: restart
+    then:
+      - logger.log: "Network OTA unlocked for 10 minutes"
+      - globals.set:
+          id: ota_unlocked
+          value: "true"
+      - script.execute: ota_unlocked_blink
+      - delay: 10min
+      - globals.set:
+          id: ota_unlocked
+          value: "false"
+      - script.stop: ota_unlocked_blink
+      - light.turn_off: _status_led
+      - logger.log: "Network OTA locked again"
+  # Blinks the status LED while network OTA uploads are allowed
+  - id: ota_unlocked_blink
+    mode: single
+    then:
+      - while:
+          condition:
+            lambda: "return id(ota_unlocked);"
+          then:
+            - light.turn_on: _status_led
+            - delay: 500ms
+            - light.turn_off: _status_led
+            - delay: 500ms
+
+globals:
+  - id: ota_unlocked
+    type: bool
+    initial_value: "false"
 
 update:
   - platform: http_request
