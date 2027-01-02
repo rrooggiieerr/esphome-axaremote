@@ -90,6 +90,20 @@ When a new firmware release is available, Home Assistant shows a firmware update
 under _Settings_ → _Updates_ and on the device page. Start the update from there; the PCB then
 downloads the new firmware itself and restarts.
 
+### Installing firmware from a URL
+
+The PCB can also install firmware from a URL with the `install_firmware` action. So nobody else
+can replace the firmware, this only works after you unlock it on the PCB:
+
+1. Hold the __Boot__ button for 5 seconds until the Status LED blinks.
+2. While the Status LED blinks, go to _Developer tools_ → _Actions_ in Home Assistant, choose the
+   _ESPHome: axa_remote_pcb_xxxxxx_install_firmware_ action of your PCB, enter the URL of the
+   firmware and perform the action. The Status LED keeps blinking for 10 minutes, and stops when
+   the install starts.
+
+The URL must point to an `.ota.bin` firmware file, with its MD5 checksum at the same URL followed
+by `.md5`. Without unlocking, Home Assistant reports that the PCB is locked.
+
 ## [Taking control of the firmware](Taking%20Control.md)
 
 Run your own ESPHome firmware on the PCB.
