@@ -30,7 +30,7 @@ The component features:
 
 ### AXA Remote RV2900
 
-The original AXA Remote what was introduced in 2008 (or earlier?). It has a plastic frame and casing.
+The original AXA Remote that was introduced in 2008 (or earlier?). It has a plastic frame and casing.
 It is unknown if it can be controlled by wire. If you have more information on this device let me
 know!
 
@@ -38,7 +38,7 @@ know!
 
 The successor to the original AXA Remote introduced in 2011(?). It has increased burglar resistance.
 The frame is made of zamac, a zinc aluminium alloy while the casing remains plastic. It uses two
-motors, one to unlock and an other to open the window. This is the model that I used to develop this
+motors, one to unlock and another to open the window. This is the model that I used to develop this
 ESPHome External Component.
 
 ### Ivana Remote 2.0
@@ -47,8 +47,8 @@ A rebranded AXA Remote 2.0
 
 ### AXA Remote 2.0S
 
-A synchronised version AXA Remote 2.0 that keeps a second window opener in sync with a master
-window operen. The intended use are large windows that need more power to open. The synchronisation
+A synchronised version of the AXA Remote 2.0 that keeps a second window opener in sync with a master
+window opener. The intended use is large windows that need more power to open. The synchronisation
 is done by sending synchronisation messages back and forth between the window openers. This ESPHome
 External Component uses the same wired bus these synchronisation messages use and interferes with
 these messages.
@@ -104,7 +104,7 @@ up to two window openers. Only minor modifications to the battery compartment ar
 
 The PCB is powered from the AXA Remote power supply and uses an ESP32 which is pre-loaded with the
 required ESPHome firmware. The firmware supports the open [Improv Wi-Fi](https://www.improv-wifi.com/)
-standard via BLE and a captive portal to easily setup your local Wi-Fi network credentials.
+standard via BLE and a captive portal to easily set up your local Wi-Fi network credentials.
 
 Additionally a Light-Dependent Resistor (LDR) can be installed to add a light sensor to the board.
 
@@ -112,7 +112,7 @@ Additionally a Light-Dependent Resistor (LDR) can be installed to add a light se
 
 ## Protocol
 
-This are the protocol details:  
+These are the protocol details:  
 
 Serial port settings: 19200 baud 8N2  
 
@@ -301,7 +301,7 @@ help you troubleshoot your ESPHome setup or answer your ESPHome-related question
 
 What can be done in one hour:
 
-- ESPHome walktrough, I explain to you how ESPHome works
+- ESPHome walkthrough, I explain to you how ESPHome works
 - Assistance in setting up your ESP device
 - Install and configure an ESPHome (External) Component
 
@@ -311,7 +311,7 @@ What takes more time:
 
 ### Hire me
 
-If you would like to have an ESPHome component developed for your product or are in need for a
+If you would like to have an ESPHome component developed for your product or are in need of a
 freelance ESP developer for your project please contact me, you can find my email address on
 [my GitHub profile](https://github.com/rrooggiieerr).
 

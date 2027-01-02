@@ -12,7 +12,7 @@
 
 I designed a PCB that fits in the battery compartment of the AXA Remote and can control up to two
 window openers. Only minor modifications to the battery compartment are needed. Contact me if you
-like to buy one! You can find my email address on [my GitHub profile](https://github.com/rrooggiieerr).
+would like to buy one! You can find my email address on [my GitHub profile](https://github.com/rrooggiieerr).
 
 ![PCB](PCB.png)
 
@@ -35,9 +35,9 @@ This PCB or the ESPHome External Component is in no way affiliated with the AXA 
   A provided photoresistor can be soldered in place to make the firmware report light intensity.
 - Easy connection to your local Wi-Fi network.  
   Implements a captive portal and the open [Improv Wi-Fi](https://www.improv-wifi.com/) standard
-  via BLE to easily setup your local Wi-Fi network credentials.
-- Bluetooth Proxy (PCB v0.6 and newer)  
-  The firmware for PCB v0.6 and newer can act as a
+  via BLE to easily set up your local Wi-Fi network credentials.
+- Bluetooth Proxy (PCB v0.6)  
+  The firmware for PCB v0.6 can act as a
   [Bluetooth Proxy](https://esphome.io/components/bluetooth_proxy/) for Home Assistant. It can be
   turned on and off with the _Bluetooth Proxy_ switch.
 
@@ -53,7 +53,7 @@ This PCB or the ESPHome External Component is in no way affiliated with the AXA 
 
 You need to create the second cable yourself with the provided RJ25 and JST XH connectors and
 your own cable. You can just use a 4 wire phone cable and only use 3 of those wires for Vin,
-Ground ad Data.
+Ground and Data.
 
 Because you need to drill a hole in the AXA Remote housing and not everyone might want to do
 that, you need to solder on the LDR yourself. The rest of the PCB is fully assembled.
@@ -72,7 +72,7 @@ ESPHome configuration flow to add the PCB to your Home Assistant.
 
 <img src="PCB discovered by ESPHome.png" width="50%"/>
 
-On PCB v0.6 and newer Home Assistant then shows a setup banner on the device page, asking whether
+On PCB v0.6 Home Assistant then shows a setup banner on the device page, asking whether
 the PCB should act as a Bluetooth Proxy. Bluetooth is on while you set up Wi-Fi, so Improv via BLE
 can be used, and is turned off once the PCB has connected to your Wi-Fi network. You can turn the
 Bluetooth Proxy on or off at any time with the _Bluetooth Proxy_ switch in the device's settings.
@@ -82,63 +82,17 @@ connected to your Wi-Fi network.
 
 ### Other Home Automation systems
 
-ToDo figure put how to configure in other home automation systems. MQTT?
+ToDo figure out how to configure in other home automation systems. MQTT?
 
 ## Updating the firmware
 
-The _ESPHome Device Builder_ software will automatically discover the firmware on the PCB and
-suggest to take control over the device. After taking control over the device you are able to
-modify and run your own ESPHome firmware on the PCB.
+When a new firmware release is available, Home Assistant shows a firmware update for the PCB
+under _Settings_ → _Updates_ and on the device page. Start the update from there; the PCB then
+downloads the new firmware itself and restarts.
 
-_ESPHome example configuration after taking controll of a PCB v0.5 or older_
+## [Taking control of the firmware](Taking%20Control.md)
 
-```yaml
-substitutions:
-  name: axa-remote-pcb-4131b0
-  friendly_name: AXA Remote 4131b0
-packages:
-  rrooggiieerr.axaremote: github://rrooggiieerr/esphome-axaremote/axa-remote-pcb.yaml@main
-esphome:
-  name: ${name}
-  name_add_mac_suffix: false
-  friendly_name: ${friendly_name}
-api:
-  encryption:
-    key: ...
-
-wifi:
-  ssid: !secret wifi_ssid
-  password: !secret wifi_password
-```
-
-For a PCB v0.6 or newer the package is `axa-remote-pcb-v0.6.yaml` instead, which adds the
-Bluetooth Proxy:
-
-```yaml
-packages:
-  rrooggiieerr.axaremote: github://rrooggiieerr/esphome-axaremote/axa-remote-pcb-v0.6.yaml@main
-```
-
-After updating the firmware with your own version automatic firmware updates will no longer work!
-
-### Setting the close duration
-
-By default the firmware is configured to auto calibrate the unlock, open, close and lock durations
-every time the window is closed from fully open to fully closed and locked. If you prefer to set a
-fixed time for your window you can override this configuration. To do this open the window fully
-and the close the window. The component will measure the time it takes until the lock is in one of
-the locked states. By default the close duration is logged as info message to the ESPHome logging
-console. You can then use this value to set the `close_duration` of your ESPHome configuration.
-
-```yaml
-cover:
-  - id: !extend cover_axa1
-    auto_calibrate: False
-    close_duration: 35s
-  - id: !extend cover_axa2
-    auto_calibrate: False
-    close_duration: 35s
-```
+Run your own ESPHome firmware on the PCB.
 
 ### [GPIO](GPIO.md)
 
@@ -170,7 +124,7 @@ help you troubleshoot your ESPHome setup or answer your ESPHome-related question
 
 What can be done in one hour:
 
-- ESPHome walktrough, I explain to you how ESPHome works
+- ESPHome walkthrough, I explain to you how ESPHome works
 - Assistance setting up your ESP device
 - Install and configure an ESPHome (External) Component
 
@@ -180,7 +134,7 @@ What takes more time:
 
 ### Hire me
 
-If you would like to have an ESPHome component developed for your product or are in need for a
+If you would like to have an ESPHome component developed for your product or are in need of a
 freelance ESP developer for your project please contact me, you can find my email address on
 [my GitHub profile](https://github.com/rrooggiieerr).
 
