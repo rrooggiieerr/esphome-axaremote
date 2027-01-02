@@ -6,7 +6,7 @@ Add some information about your project here.
 
 You can use the buttons below to install the pre-built firmware directly to your device via USB from the browser.
 
-## PCB v0.6 and newer
+## PCB v0.6
 
 <esp-web-install-button manifest="firmware/axa-remote-pcb-v0.6.manifest.json"></esp-web-install-button>
 

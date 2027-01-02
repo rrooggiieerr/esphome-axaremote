@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Shell script to deploy a bunch of PCBs with the latest firmware for PCB v0.6 and newer.
+# Shell script to deploy a bunch of PCBs with the latest firmware for PCB v0.6.
 #
 
 if [ "$1" != "" ]; then
