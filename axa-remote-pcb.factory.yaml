@@ -62,7 +62,7 @@ ota:
   - platform: http_request
     id: ota_http_request
   # Anyone on the network can otherwise replace the firmware, so network OTA uploads are only accepted after the boot
-  # button has been held. Updates via Home Assistant and the install_firmware action are not affected.
+  # button has been held. Updates via Home Assistant are not affected.
   - id: !extend ota_esphome
     on_begin:
       - if:
@@ -142,6 +142,24 @@ api:
       variables:
         url: string
       then:
-        - ota.http_request.flash:
-            url: !lambda "return std::string(url.c_str(), url.size());"
-            md5_url: !lambda 'return std::string(url.c_str(), url.size()) + ".md5";'
+        # Installing other firmware needs the boot button too, like network OTA uploads
+        - if:
+            condition:
+              lambda: "return !id(ota_unlocked);"
+            then:
+              - logger.log:
+                  level: WARN
+                  format: "Firmware install refused; hold the boot button for 5 seconds to unlock it"
+              # Reported as an error of the action in Home Assistant
+              - api.respond:
+                  success: false
+                  error_message: "The PCB is locked, hold the Boot button for 5 seconds until the Status LED blinks"
+            else:
+              # Respond before flashing: the PCB restarts afterwards and Home Assistant doesn't wait for the download
+              - api.respond:
+                  success: true
+              - script.stop: ota_unlocked_blink
+              - light.turn_off: _status_led
+              - ota.http_request.flash:
+                  url: !lambda "return std::string(url.c_str(), url.size());"
+                  md5_url: !lambda 'return std::string(url.c_str(), url.size()) + ".md5";'
