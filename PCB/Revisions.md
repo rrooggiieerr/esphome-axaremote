@@ -1,6 +1,6 @@
 # PCB Revisions
 
-Over the course of this project I have developed various revisions of the PCB, echa version improving on the previous one.
+Over the course of this project I have developed various revisions of the PCB, each version improving on the previous one.
 
 ## v0.1
 
@@ -14,7 +14,7 @@ This revision also never made it outside the lab. It fitted the battery compartm
 
 ## v0.3
 
-This version used an off the shelf buck converter from Aliexpress and was totally hand soldered. 3 of them made it out the lab including one with a bodge wire.
+This version used an off-the-shelf buck converter from AliExpress and was totally hand soldered. 3 of them made it out of the lab including one with a bodge wire.
 
 ![PCB v0.3](PCB%20v0.3.jpg)
 
@@ -34,8 +34,10 @@ The left side of the prototype board has 4 3.3 Volt pads and 4 Ground pads on th
 
 ![PCB v0.5](PCB%20v0.5.jpg)
 
-Due to a bug in the PCB design software I used the labels for the Boot and Reset buttons as well as the Power and Status LED are missing from the silkscreen. The location of these labels are added to the above image in yellow.
+Due to a bug in the PCB design software I used the labels for the Boot and Reset buttons as well as the Power and Status LED are missing from the silkscreen. The locations of these labels are added to the above image in yellow.
 
 ## v0.6
 
-Will have the labels on the front silkscreen fixed
+This version has an efficient buck converter instead of the voltage regulator of v0.5 and older. It uses less power and stays cooler.
+
+The labels for the Boot and Reset buttons and the Power and Status LEDs are on the front silkscreen.
