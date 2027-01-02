@@ -39,6 +39,11 @@ globals:
 
 wifi:
   on_connect:
+    # A press of the boot button only unlocks network OTA after the button was released for 5 seconds. Press it
+    # virtually once, so the first press after boot counts too. 100 ms passes the 50 ms delayed_on filter.
+    - lambda: "id(boot_button).publish_state(true);"
+    - delay: 100ms
+    - lambda: "id(boot_button).publish_state(false);"
     - if:
         condition:
           lambda: "return !id(bluetooth_setup_done);"
@@ -97,8 +102,10 @@ ota:
 binary_sensor:
   - id: !extend boot_button
     on_multi_click:
-      # Hold the boot button for 5 seconds until the status LED blinks to allow network OTA uploads for 10 minutes
+      # Hold the boot button for 5 seconds until the status LED blinks to allow network OTA uploads for 10 minutes.
+      # Only after the button was released for 5 seconds, so the factory reset sequence doesn't also unlock it.
       - timing:
+          - OFF for at least 5s
           - ON for at least 5s
         then:
           - script.execute: ota_unlock
