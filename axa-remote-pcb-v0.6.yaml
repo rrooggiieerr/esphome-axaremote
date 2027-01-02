@@ -1,4 +1,4 @@
-# AXA Remote PCB v0.6 and newer.
+# AXA Remote PCB v0.6.
 # The core configuration with a Bluetooth Proxy.
 packages:
   core: !include axa-remote-pcb.yaml
